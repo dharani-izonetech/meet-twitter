@@ -1,0 +1,272 @@
+:root {
+  --primary: #c91111;
+  --bg-color: #fdf8f5;
+  /* Light sandal color */
+  --surface: #ffffff;
+  --text-main: #2d2d2d;
+  --text-muted: #5e5e5e;
+  --border: #eadbcd;
+
+  --success-bg: #e8f5e9;
+  --success-text: #2e7d32;
+  --pending-bg: #fff3e0;
+  --pending-text: #e65100;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Mukta Malar', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+}
+
+header {
+  text-align: center;
+  padding: 3rem 1rem 1.5rem;
+  width: 100%;
+}
+
+h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+main {
+  width: 100%;
+  max-width: 1000px;
+  padding: 1rem 2rem 3rem;
+}
+
+.table-container {
+  width: 100%;
+  background: var(--surface);
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 1.25rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  background-color: #f7efea;
+  font-weight: 700;
+  color: var(--text-main);
+  font-size: 1rem;
+}
+
+.th-msg {
+  width: 55%;
+}
+
+.th-status {
+  width: 25%;
+}
+
+.th-action {
+  width: 20%;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background-color: #fcfbfa;
+}
+
+.msg-cell {
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: var(--text-main);
+}
+
+.hashtag {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.status-cell {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.status-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 9999px;
+}
+
+.status-wrapper.status-posted {
+  background-color: var(--success-bg);
+  color: var(--success-text);
+}
+
+.status-wrapper.status-pending {
+  background-color: var(--pending-bg);
+  color: var(--pending-text);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-dot.success {
+  background-color: var(--success-text);
+}
+
+.status-dot.pending {
+  background-color: var(--pending-text);
+}
+
+.action-cell {
+  vertical-align: middle;
+}
+
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: #0f1419;
+  /* X Brand Color */
+  color: #ffffff;
+  border: 1px solid transparent;
+  padding: 0.6rem 1.2rem;
+  border-radius: 9999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.share-btn:hover {
+  background-color: #272c30;
+}
+
+.share-btn:active {
+  transform: scale(0.97);
+}
+
+.share-btn.btn-outline {
+  background-color: transparent;
+  color: #0f1419;
+  border-color: #0f1419;
+}
+
+.share-btn.btn-outline:hover {
+  background-color: rgba(15, 20, 25, 0.08);
+}
+
+.x-icon {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+
+
+/* Strictly Mobile Responsive Table Layout (Preserving Tabular Format) */
+@media (max-width: 768px) {
+  main {
+    padding: 0.5rem;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .table-container {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  table {
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  th.th-msg,
+  td.msg-cell {
+    width: 65%;
+    font-size: 0.9rem;
+    padding: 0.75rem 0.5rem;
+    word-wrap: break-word;
+  }
+
+  th.th-action,
+  td.action-cell {
+    width: 35%;
+    padding: 0.75rem 0.5rem;
+    text-align: center;
+  }
+
+  .share-btn {
+    padding: 0.5rem;
+    font-size: 0.8rem;
+    width: 100%;
+    white-space: normal;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+  }
+
+  .x-icon {
+    width: 14px;
+    height: 14px;
+    margin: 0;
+  }
+}
